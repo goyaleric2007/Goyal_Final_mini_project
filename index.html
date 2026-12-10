@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Goyal's Coffee and Tambayan</title>
+  <style>
+    :root {
+      --bg-cream: #e6d5c3;
+      --bg-card: #f5ebe0;
+      --bg-art: #d5bdaf;
+      --border-light: #c3a995;
+      --text-dark: #3e2723;
+      --text-body: #4e342e;
+      --text-muted: #6d4c41;
+      --accent-brown: #795548;
+      --accent-brown-hover: #5d4037;
+      --nav-pill: #4e342e;
+    }
+
+- {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: #f5ebe0;
+      border-bottom: 1px solid var(--border-light);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      text-decoration: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      font-size: 0.92rem;
+      color: var(--text-body);
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .nav-btn:hover {
+      background-color: #e3d5ca;
+    }
+
+    .nav-btn.active {
+      background-color: var(--nav-pill);
+      color: #f5ebe0;
+      font-weight: 500;
+    }
+
+    .cart-pill {
+      background-color: var(--bg-art);
+      color: var(--text-dark);
+      border: 1px solid var(--border-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .cart-pill:hover {
+      background-color: #c3a995;
+    }
+
+    /* Main Container & Sections */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Artwork Cards */
+    .art-box {
+      background-color: var(--bg-art);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .art-caption {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* ---------------- HOME PAGE ---------------- */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 52px;
+    }
+
+    .hero-title {
+      font-size: 2.9rem;
+      line-height: 1.15;
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: var(--text-body);
+      margin-bottom: 26px;
+      max-width: 400px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-brown);
+      color: #f5ebe0;
+      border: 1px solid var(--accent-brown);
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-brown-hover);
+    }
+
+    .btn-primary:active, .btn-outline:active {
+      transform: scale(0.98);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--accent-brown);
+      border: 1px solid var(--accent-brown);
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+      font-family: inherit;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(121, 85, 72, 0.12);
+    }
+
+    .section-heading {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 22px 24px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--text-body);
+    }
+
+    /* ---------------- PAGE HEADERS ---------------- */
+    .page-title {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    .page-desc {
+      font-size: 0.98rem;
+      color: var(--text-body);
+      margin-bottom: 32px;
+    }
+
+    /* ---------------- MENU PAGE ---------------- */
+    .menu-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .menu-items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .menu-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 165px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .menu-card:hover {
+      border-color: #a1887f;
+      box-shadow: 0 4px 12px rgba(62, 39, 35, 0.08);
+    }
+
+    .menu-card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .menu-card p {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-bottom: 14px;
+    }
+
+    .menu-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .price {
+      color: var(--accent-brown);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .add-btn {
+      background-color: var(--bg-cream);
+      color: var(--accent-brown);
+      border: 1px solid var(--accent-brown);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .add-btn:hover {
+      background-color: var(--accent-brown);
+      color: #f5ebe0;
+    }
+
+    /* Order Summary Box inside Menu */
+    .order-box {
+      margin-top: 22px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 18px 20px;
+    }
+
+    .order-box h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .order-list {
+      list-style: none;
+      margin-bottom: 12px;
+      font-size: 0.88rem;
+    }
+
+    .order-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 4px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-cream);
+      color: var(--text-dark);
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .order-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+
+    /* ---------------- ABOUT PAGE ---------------- */
+    .about-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 40px;
+      align-items: start;
+      margin-bottom: 44px;
+    }
+
+    .about-text h2 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .about-text p {
+      font-size: 0.94rem;
+      margin-bottom: 24px;
+    }
+
+    .hours-list {
+      margin-left: 20px;
+      font-size: 0.92rem;
+    }
+
+    .hours-list li {
+      margin-bottom: 4px;
+    }
+
+    .audio-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+
+    .audio-card audio {
+      width: 100%;
+      margin-bottom: 10px;
+      border-radius: 999px;
+    }
+
+    .audio-caption {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* ---------------- CONTACT PAGE ---------------- */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .form-card, .visit-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 26px 28px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #bcaaa4;
+      border-radius: 8px;
+      background-color: #ede0d4;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-brown);
+      background-color: #f5ebe0;
+    }
+
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .visit-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+    }
+
+    .visit-card p {
+      font-size: 0.93rem;
+      margin-bottom: 12px;
+    }
+
+    .alert-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: #e3d5ca;
+      border: 1px solid #bcaaa4;
+      color: var(--text-dark);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .hero-grid,
+      .menu-layout,
+      .about-layout,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 2.3rem;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .nav-container {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .menu-items-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <button type="button" class="brand" data-nav="home">Goyal's Coffee and Tambayan</button>
+      <nav>
+        <ul>
+          <li><button type="button" class="nav-btn active" data-nav="home">Home</button></li>
+          <li><button type="button" class="nav-btn" data-nav="menu">Menu</button></li>
+          <li><button type="button" class="nav-btn" data-nav="about">About</button></li>
+          <li><button type="button" class="nav-btn" data-nav="contact">Contact</button></li>
+          <li>
+            <button type="button" class="cart-pill" data-nav="menu" title="View your study order">
+              ☕ Order (<span id="navCartCount">0</span>)
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HOME SECTION ================= -->
+    <section id="home" class="page-section active">
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-title">Coffee<br>Chika Minute,<br>Chill for Barkadas</h1>
+          <p class="hero-subtitle">A coffee shop built with love for our dear customers.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" data-nav="menu">See the menu</button>
+            <button type="button" class="btn-outline" data-nav="contact">Get in touch</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="art-box" style="height: 290px;">
+            <svg width="260" height="240" viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="122" cy="198" rx="76" ry="12" fill="#bfa592"/>
+              <path d="M106 84C102 74 109 64 105 53" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/>
+              <path d="M126 80C122 70 129 60 125 49" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/>
+              <path d="M146 84C142 74 149 64 145 53" stroke="#8d6e63" stroke-width="4" stroke-linecap="round"/>
+              <path d="M168 118H186C198 118 206 127 206 139C206 151 198 160 186 160H166" stroke="#f5ebe0" stroke-width="11" stroke-linecap="round"/>
+              <path d="M74 110H170V145C170 176 148 198 122 198C96 198 74 176 74 145V110Z" fill="#f5ebe0"/>
+              <ellipse cx="122" cy="110" rx="48" ry="12" fill="#3e2723"/>
+              <path d="M122 103C118 103 115 99 118 96C120 94 122 92 122 92C122 92 124 94 126 96C129 99 126 103 122 103Z" fill="#d5bdaf"/>
+            </svg>
+          </div>
+          <p class="art-caption">Enjoy a comforting cup of our signature blend, freshly brewed and hot whenever you need a boost.</p>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Why Students Choose Goyal's Coffee and Tambayan</h2>
+      <div class="features-grid">
+        <div class="card">
+          <h3>Affordability</h3>
+          <p>Students get exclusive pricing on our entire drink menu, every single day.</p>
+        </div>
+        <div class="card">
+          <h3>Fast Internet</h3>
+          <p>Stay connected with free, reliable Wi-Fi and plenty of accessible power outlets throughout the café.</p>
+        </div>
+        <div class="card">
+          <h3>Student Friendly</h3>
+          <p>Chill tunes, a relaxed vibe, and large communal tables made for studying together.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MENU SECTION ================= -->
+    <section id="menu" class="page-section">
+      <h1 class="page-title">Menu</h1>
+      <p class="page-desc">Our menu pairs fresh, quality ingredients with pricing designed around a student budget.</p>
+
+      <div class="menu-layout">
+        <div>
+          <div class="art-box" style="height: 290px;">
+            <svg width="260" height="220" viewBox="0 0 260 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="130" cy="176" rx="84" ry="13" fill="#bfa592"/>
+              <path d="M64 160C64 114 93 84 130 84C167 84 196 114 196 160H64Z" fill="#a47148"/>
+              <path d="M94 160C94 126 110 104 130 104C150 104 166 126 166 160" stroke="#6f4e37" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M130 96V152" stroke="#6f4e37" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="art-caption">Pastries are freshly baked each morning using quality ingredients.</p>
+
+          <!-- Interactive Order Bag -->
+          <div class="order-box">
+            <h3>Your Study Order <span id="orderBadge" style="font-size:0.85rem; color:var(--accent-brown);">0 items</span></h3>
+            <ul id="orderList" class="order-list">
+              <li style="color: var(--text-muted); border: none;">Click "+ Add" on any menu item to build an order.</li>
+            </ul>
+            <div id="orderFooter" style="display: none;">
+              <div class="order-total">
+                <span>Total</span>
+                <span id="orderTotal">Php.0</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="btn-primary" style="flex:1; padding:8px 14px;" id="placeOrderBtn">Place Order</button>
+                <button type="button" class="btn-outline" style="padding:8px 12px;" id="clearOrderBtn">Clear</button>
+              </div>
+            </div>
+            <div id="orderConfirmation" class="alert-box"></div>
+          </div>
+        </div>
+
+        <div class="menu-items-grid" id="menuGrid">
+          <div class="menu-card">
+            <div>
+              <h3>Brewed Coffee</h3>
+              <p>Fresh, medium roast, free refills before 9 AM.</p>
+            </div>
+            <div class="menu-footer">
+              <span class="price">Php.90</span>
+              <button type="button" class="add-btn" data-item="Brewed Coffee" data-price="90">+ Add</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <div>
+              <h3>Iced Latte</h3>
+              <p>Double espresso, cold milk, your choice of syrup.</p>
+            </div>
+            <div class="menu-footer">
+              <span class="price">Php.100</span>
+              <button type="button" class="add-btn" data-item="Iced Latte" data-price="100">+ Add</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <div>
+              <h3>Matcha Latte</h3>
+              <p>Smooth ceremonial matcha with steamed milk.</p>
+            </div>
+            <div class="menu-footer">
+              <span class="price">Php.120</span>
+              <button type="button" class="add-btn" data-item="Matcha Latte" data-price="120">+ Add</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <div>
+              <h3>Butter Croissant</h3>
+              <p>Baked every morning, crisp outside and soft inside.</p>
+            </div>
+            <div class="menu-footer">
+              <span class="price">Php.100</span>
+              <button type="button" class="add-btn" data-item="Butter Croissant" data-price="100">+ Add</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <div>
+              <h3>Blueberry Muffin</h3>
+              <p>Made with real berries and a sugar crumb top.</p>
+            </div>
+            <div class="menu-footer">
+              <span class="price">Php.120</span>
+              <button type="button" class="add-btn" data-item="Blueberry Muffin" data-price="120">+ Add</button>
+            </div>
+          </div>
+
+          <div class="menu-card">
+            <div>
+              <h3>Veggie Sandwich</h3>
+              <p>Toasted bread, hummus, greens and roasted peppers.</p>
+            </div>
+            <div class="menu-footer">
+              <span class="price">Php.150</span>
+              <button type="button" class="add-btn" data-item="Veggie Sandwich" data-price="150">+ Add</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="page-section">
+      <h1 class="page-title">About Goyal's Coffee and Tambayan</h1>
+      <p class="page-desc">Founded as a student initiative, we have evolved into a central gathering place for our campus community.</p>
+
+      <div class="about-layout">
+        <div>
+          <div class="art-box" style="height: 290px;">
+            <svg width="260" height="230" viewBox="0 0 260 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="38" y="148" width="184" height="12" rx="4" fill="#5d4037"/>
+              <rect x="52" y="160" width="8" height="52" fill="#5d4037"/>
+              <rect x="200" y="160" width="8" height="52" fill="#5d4037"/>
+              <rect x="82" y="92" width="82" height="56" rx="5" fill="#3e2723"/>
+              <rect x="87" y="97" width="72" height="45" rx="2" fill="#d5bdaf"/>
+              <path d="M180 122H204V142C204 145.3 201.3 148 198 148H186C182.7 148 180 145.3 180 142V122Z" fill="#f5ebe0"/>
+              <path d="M204 127H209C212 127 214 129.5 214 133C214 136.5 212 139 209 139H204" stroke="#f5ebe0" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="art-caption">Quiet. Bright. Open all day. The Study Corner is built for focus.</p>
+        </div>
+
+        <div class="about-text">
+          <h2>Our story</h2>
+          <p>More than just a coffee shop, Goyal's Coffee and Tambayan is a dedicated student hangout made for peaceful, distraction-free studying.</p>
+
+          <h2>Opening hours</h2>
+          <ul class="hours-list">
+            <li>Monday to Friday: 9:00 AM – 7:00 PM</li>
+            <li>Saturday: 7:00 AM – 10:00 PM</li>
+            <li>Sunday: Closed</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Listen to the café</h2>
+      <div class="audio-card">
+        <audio id="cafeAudio" controls></audio>
+        <p class="audio-caption">A ten seconds ambient chord, a taste of the calm we play while you study.</p>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact" class="page-section">
+      <h1 class="page-title">Contact us</h1>
+      <p class="page-desc">Questions, feedback or a student group booking? Send us a message.</p>
+
+      <div class="contact-layout">
+        <div class="form-card">
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="fullName">Full name</label>
+              <input type="text" id="fullName" class="form-control" placeholder="Your name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email address</label>
+              <input type="email" id="email" class="form-control" placeholder="examplename@gmail.com" required />
+            </div>
+
+            <div class="form-group">
+              <label for="topic">Topic</label>
+              <select id="topic" class="form-control">
+                <option value="General question">General question</option>
+                <option value="Group study booking">Group study booking</option>
+                <option value="Feedback">Feedback</option>
+                <option value="Menu inquiry">Menu inquiry</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" class="form-control" placeholder="How can we help?" required></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" id="sendMsgBtn">Send message</button>
+            <div id="formStatus" class="alert-box"></div>
+          </form>
+        </div>
+
+        <div class="visit-card">
+          <h2>Visit us in</h2>
+          <p>Adamson University, Manila Walkway</p>
+          <p>Mon - Fri 9:00 AM - 7:00 PM, Sat 7:00 AM - 10:00 PM</p>
+          <p>GCA.Tambayan@gmail.com</p>
+          <button type="button" class="btn-outline" style="margin-top: 8px;" id="bookTableBtn">Book a Study Table</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 1. Navigation & Button Routing
+    function navigateTo(targetId, updateHash = true) {
+      const validSections = ['home', 'menu', 'about', 'contact'];
+      if (!validSections.includes(targetId)) targetId = 'home';
+
+      document.querySelectorAll('.page-section').forEach(sec => {
+        sec.classList.toggle('active', sec.id === targetId);
+      });
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.nav === targetId);
+      });
+
+      if (updateHash) {
+        history.pushState(null, '', '#' + targetId);
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Bind every element with [data-nav]
+    document.querySelectorAll('[data-nav]').forEach(el => {
+      el.addEventListener('click', () => {
+        navigateTo(el.dataset.nav);
+      });
+    });
+
+    // Support browser Back/Forward buttons and direct URL hashes
+    window.addEventListener('popstate', () => {
+      const hash = window.location.hash.replace('#', '') || 'home';
+      navigateTo(hash, false);
+    });
+
+    if (window.location.hash) {
+      navigateTo(window.location.hash.replace('#', ''), false);
+    }
+
+    // 2. Interactive Menu & Order Cart
+    const cart = {};
+
+    function renderCart() {
+      const orderList = document.getElementById('orderList');
+      const orderFooter = document.getElementById('orderFooter');
+      const orderBadge = document.getElementById('orderBadge');
+      const navCartCount = document.getElementById('navCartCount');
+      const orderTotal = document.getElementById('orderTotal');
+
+      const items = Object.entries(cart);
+      let totalQty = 0;
+      let totalPrice = 0;
+
+      if (items.length === 0) {
+        orderList.innerHTML = '<li style="color: var(--text-muted); border: none;">Click "+ Add" on any menu item to build an order.</li>';
+        orderFooter.style.display = 'none';
+        orderBadge.textContent = '0 items';
+        navCartCount.textContent = '0';
+        return;
+      }
+
+      orderList.innerHTML = '';
+      items.forEach(([name, info]) => {
+        totalQty += info.qty;
+        totalPrice += info.qty * info.price;
+
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span><strong>${name}</strong> (Php.${info.price * info.qty})</span>
+          <span class="qty-controls">
+            <button type="button" class="qty-btn" data-action="dec" data-name="${name}">-</button>
+            <span>${info.qty}</span>
+            <button type="button" class="qty-btn" data-action="inc" data-name="${name}">+</button>
+          </span>
+        `;
+        orderList.appendChild(li);
+      });
+
+      orderFooter.style.display = 'block';
+      orderBadge.textContent = `${totalQty} item${totalQty > 1 ? 's' : ''}`;
+      navCartCount.textContent = totalQty;
+      orderTotal.textContent = `Php.${totalPrice}`;
+    }
+
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.item;
+        const price = Number(btn.dataset.price);
+        if (!cart[name]) {
+          cart[name] = { price, qty: 0 };
+        }
+        cart[name].qty += 1;
+        document.getElementById('orderConfirmation').style.display = 'none';
+        renderCart();
+      });
+    });
+
+    document.getElementById('orderList').addEventListener('click', (e) => {
+      const btn = e.target.closest('.qty-btn');
+      if (!btn) return;
+      const name = btn.dataset.name;
+      if (btn.dataset.action === 'inc') {
+        cart[name].qty += 1;
+      } else {
+        cart[name].qty -= 1;
+        if (cart[name].qty <= 0) delete cart[name];
+      }
+      renderCart();
+    });
+
+    document.getElementById('clearOrderBtn').addEventListener('click', () => {
+      Object.keys(cart).forEach(k => delete cart[k]);
+      document.getElementById('orderConfirmation').style.display = 'none';
+      renderCart();
+    });
+
+    document.getElementById('placeOrderBtn').addEventListener('click', () => {
+      const total = document.getElementById('orderTotal').textContent;
+      Object.keys(cart).forEach(k => delete cart[k]);
+      renderCart();
+      const box = document.getElementById('orderConfirmation');
+      box.textContent = `Order confirmed (${total})! Pick up at the Study Counter in 5–10 minutes.`;
+      box.style.display = 'block';
+    });
+
+    // 3. Contact Form & Quick Booking Button
+    document.getElementById('bookTableBtn').addEventListener('click', () => {
+      document.getElementById('topic').value = 'Group study booking';
+      document.getElementById('fullName').focus();
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const topic = document.getElementById('topic').value;
+      const status = document.getElementById('formStatus');
+
+      status.textContent = `Thanks, ${name}! Your "${topic}" message has been received. We'll reply shortly.`;
+      status.style.display = 'block';
+      e.target.reset();
+    });
+
+    // 4. Generate 10-Second Ambient Café Chord WAV
+    (function generateAmbientChord() {
+      const sampleRate = 44100;
+      const duration = 10;
+      const numSamples = sampleRate * duration;
+      const buffer = new ArrayBuffer(44 + numSamples * 2);
+      const view = new DataView(buffer);
+
+      function writeString(offset, str) {
+        for (let i = 0; i < str.length; i++) {
+          view.setUint8(offset + i, str.charCodeAt(i));
+        }
+      }
+
+      writeString(0, 'RIFF');
+      view.setUint32(4, 36 + numSamples * 2, true);
+      writeString(8, 'WAVE');
+      writeString(12, 'fmt ');
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeString(36, 'data');
+      view.setUint32(40, numSamples * 2, true);
+
+      const freqs = [174.61, 220.00, 261.63, 329.63, 392.00];
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sampleRate;
+        const envelope = Math.min(1, t / 1.5) * Math.min(1, (duration - t) / 2.5);
+        let sample = 0;
+        for (const f of freqs) {
+          sample += Math.sin(2 * Math.PI * f * t);
+        }
+        sample = (sample / freqs.length) * 0.28 * envelope;
+        view.setInt16(44 + i * 2, sample * 32767, true);
+      }
+
+      const blob = new Blob([buffer], { type: 'audio/wav' });
+      document.getElementById('cafeAudio').src = URL.createObjectURL(blob);
+    })();
+  </script>
+</body>
+</html>
